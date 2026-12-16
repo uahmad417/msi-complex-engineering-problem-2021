@@ -1,0 +1,1369 @@
+
+GccApplication1.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000007d2  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         0000002a  00800060  000007d2  00000866  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          0000001c  0080008a  0080008a  00000890  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  00000890  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000008c0  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000080  00000000  00000000  000008fc  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00000f8e  00000000  00000000  0000097c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 00000765  00000000  00000000  0000190a  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   0000084c  00000000  00000000  0000206f  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000214  00000000  00000000  000028bc  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    0000045b  00000000  00000000  00002ad0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000a40  00000000  00000000  00002f2b  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000070  00000000  00000000  0000396b  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 e8 02 	jmp	0x5d0	; 0x5d0 <__vector_1>
+   8:	0c 94 4c 03 	jmp	0x698	; 0x698 <__vector_2>
+   c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  10:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  14:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  18:	0c 94 72 02 	jmp	0x4e4	; 0x4e4 <__vector_6>
+  1c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  20:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  24:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  28:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  2c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  30:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  34:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  38:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  3c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  40:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  44:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  48:	0c 94 7a 03 	jmp	0x6f4	; 0x6f4 <__vector_18>
+  4c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  50:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d4 e0       	ldi	r29, 0x04	; 4
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	e2 ed       	ldi	r30, 0xD2	; 210
+  68:	f7 e0       	ldi	r31, 0x07	; 7
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	aa 38       	cpi	r26, 0x8A	; 138
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+
+00000076 <__do_clear_bss>:
+  76:	20 e0       	ldi	r18, 0x00	; 0
+  78:	aa e8       	ldi	r26, 0x8A	; 138
+  7a:	b0 e0       	ldi	r27, 0x00	; 0
+  7c:	01 c0       	rjmp	.+2      	; 0x80 <.do_clear_bss_start>
+
+0000007e <.do_clear_bss_loop>:
+  7e:	1d 92       	st	X+, r1
+
+00000080 <.do_clear_bss_start>:
+  80:	a6 3a       	cpi	r26, 0xA6	; 166
+  82:	b2 07       	cpc	r27, r18
+  84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
+  86:	0e 94 62 02 	call	0x4c4	; 0x4c4 <main>
+  8a:	0c 94 e7 03 	jmp	0x7ce	; 0x7ce <_exit>
+
+0000008e <__bad_interrupt>:
+  8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000092 <LCD_Send_Command>:
+	return(0);
+}
+	
+void LCD_Send_Command(unsigned char comm)
+{
+	PORTB &= ~(1<<RS);			// Set RS low for command
+  92:	c0 98       	cbi	0x18, 0	; 24
+	PORTB &= ~(1<<RW);			// Set RW low for writing
+  94:	c1 98       	cbi	0x18, 1	; 24
+	PORTA = comm;				// Send comm on port
+  96:	8b bb       	out	0x1b, r24	; 27
+	PORTB &= ~(1<<EN);			// Send a short pulse on EN
+  98:	c3 98       	cbi	0x18, 3	; 24
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  9a:	8f e3       	ldi	r24, 0x3F	; 63
+  9c:	9c e9       	ldi	r25, 0x9C	; 156
+  9e:	01 97       	sbiw	r24, 0x01	; 1
+  a0:	f1 f7       	brne	.-4      	; 0x9e <LCD_Send_Command+0xc>
+  a2:	00 c0       	rjmp	.+0      	; 0xa4 <LCD_Send_Command+0x12>
+  a4:	00 00       	nop
+	_delay_ms(10);
+	PORTB |= (1<<EN);
+  a6:	c3 9a       	sbi	0x18, 3	; 24
+  a8:	08 95       	ret
+
+000000aa <LCD_init>:
+	return(0);
+}
+
+int LCD_init()
+{
+	DDRA = 0xFF;
+  aa:	8f ef       	ldi	r24, 0xFF	; 255
+  ac:	8a bb       	out	0x1a, r24	; 26
+	DDRB = 0X1B;
+  ae:	8b e1       	ldi	r24, 0x1B	; 27
+  b0:	87 bb       	out	0x17, r24	; 23
+	UCSRB&=~(1<<TXEN);				// Disable TXD and RXD of the USART
+  b2:	53 98       	cbi	0x0a, 3	; 10
+	UCSRB&=~(1<<RXEN);
+  b4:	54 98       	cbi	0x0a, 4	; 10
+  b6:	2f ef       	ldi	r18, 0xFF	; 255
+  b8:	81 ee       	ldi	r24, 0xE1	; 225
+  ba:	94 e0       	ldi	r25, 0x04	; 4
+  bc:	21 50       	subi	r18, 0x01	; 1
+  be:	80 40       	sbci	r24, 0x00	; 0
+  c0:	90 40       	sbci	r25, 0x00	; 0
+  c2:	e1 f7       	brne	.-8      	; 0xbc <LCD_init+0x12>
+  c4:	00 c0       	rjmp	.+0      	; 0xc6 <LCD_init+0x1c>
+  c6:	00 00       	nop
+	_delay_ms(100);
+	PORTB |= (1<<EN);				// Keep EN high at idle state
+  c8:	c3 9a       	sbi	0x18, 3	; 24
+	LCD_Send_Command(0x38);			// Select LCD mode to 8-bit interface, 2line, and character size to 5x7
+  ca:	88 e3       	ldi	r24, 0x38	; 56
+  cc:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+  d0:	8f e3       	ldi	r24, 0x3F	; 63
+  d2:	9f e1       	ldi	r25, 0x1F	; 31
+  d4:	01 97       	sbiw	r24, 0x01	; 1
+  d6:	f1 f7       	brne	.-4      	; 0xd4 <LCD_init+0x2a>
+  d8:	00 c0       	rjmp	.+0      	; 0xda <LCD_init+0x30>
+  da:	00 00       	nop
+	_delay_ms(2);
+	LCD_Send_Command(0X0E);			// Turn Display ON, turn ON the cursor, No blinking
+  dc:	8e e0       	ldi	r24, 0x0E	; 14
+  de:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+  e2:	8f e3       	ldi	r24, 0x3F	; 63
+  e4:	9f e1       	ldi	r25, 0x1F	; 31
+  e6:	01 97       	sbiw	r24, 0x01	; 1
+  e8:	f1 f7       	brne	.-4      	; 0xe6 <LCD_init+0x3c>
+  ea:	00 c0       	rjmp	.+0      	; 0xec <LCD_init+0x42>
+  ec:	00 00       	nop
+	_delay_ms(2);
+	LCD_Send_Command(0X01);			// Clear Display
+  ee:	81 e0       	ldi	r24, 0x01	; 1
+  f0:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+  f4:	8f e3       	ldi	r24, 0x3F	; 63
+  f6:	9f e1       	ldi	r25, 0x1F	; 31
+  f8:	01 97       	sbiw	r24, 0x01	; 1
+  fa:	f1 f7       	brne	.-4      	; 0xf8 <LCD_init+0x4e>
+  fc:	00 c0       	rjmp	.+0      	; 0xfe <LCD_init+0x54>
+  fe:	00 00       	nop
+	_delay_ms(2);
+	LCD_Send_Command(0X06);			// Increment Cursor, No display shift
+ 100:	86 e0       	ldi	r24, 0x06	; 6
+ 102:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+ 106:	8f e3       	ldi	r24, 0x3F	; 63
+ 108:	9f e1       	ldi	r25, 0x1F	; 31
+ 10a:	01 97       	sbiw	r24, 0x01	; 1
+ 10c:	f1 f7       	brne	.-4      	; 0x10a <LCD_init+0x60>
+ 10e:	00 c0       	rjmp	.+0      	; 0x110 <LCD_init+0x66>
+ 110:	00 00       	nop
+	_delay_ms(2);
+	return(0);
+}
+ 112:	80 e0       	ldi	r24, 0x00	; 0
+ 114:	90 e0       	ldi	r25, 0x00	; 0
+ 116:	08 95       	ret
+
+00000118 <LCD_Send_Data>:
+	PORTB |= (1<<EN);
+}
+
+void LCD_Send_Data(unsigned char data)
+{
+	PORTB |= 1<<RS;				// Set RS high for data
+ 118:	c0 9a       	sbi	0x18, 0	; 24
+	PORTB |= ~(1<<RW);			// Set RW low for writing
+ 11a:	98 b3       	in	r25, 0x18	; 24
+ 11c:	9d 6f       	ori	r25, 0xFD	; 253
+ 11e:	98 bb       	out	0x18, r25	; 24
+	PORTA = data;				// Send data on port
+ 120:	8b bb       	out	0x1b, r24	; 27
+	PORTB &= ~(1<<EN);			// Send a short pulse on EN
+ 122:	c3 98       	cbi	0x18, 3	; 24
+ 124:	8f e9       	ldi	r24, 0x9F	; 159
+ 126:	9f e0       	ldi	r25, 0x0F	; 15
+ 128:	01 97       	sbiw	r24, 0x01	; 1
+ 12a:	f1 f7       	brne	.-4      	; 0x128 <LCD_Send_Data+0x10>
+ 12c:	00 c0       	rjmp	.+0      	; 0x12e <LCD_Send_Data+0x16>
+ 12e:	00 00       	nop
+	_delay_ms(1);
+	PORTB |= (1<<EN);
+ 130:	c3 9a       	sbi	0x18, 3	; 24
+ 132:	08 95       	ret
+
+00000134 <LCD_Send_Array>:
+}
+
+int LCD_Send_Array(char * ptr)
+{
+ 134:	cf 93       	push	r28
+ 136:	df 93       	push	r29
+ 138:	ec 01       	movw	r28, r24
+	while(*ptr != '\0')
+ 13a:	88 81       	ld	r24, Y
+ 13c:	88 23       	and	r24, r24
+ 13e:	31 f0       	breq	.+12     	; 0x14c <LCD_Send_Array+0x18>
+ 140:	21 96       	adiw	r28, 0x01	; 1
+	{
+		LCD_Send_Data(*ptr);
+ 142:	0e 94 8c 00 	call	0x118	; 0x118 <LCD_Send_Data>
+	PORTB |= (1<<EN);
+}
+
+int LCD_Send_Array(char * ptr)
+{
+	while(*ptr != '\0')
+ 146:	89 91       	ld	r24, Y+
+ 148:	81 11       	cpse	r24, r1
+ 14a:	fb cf       	rjmp	.-10     	; 0x142 <LCD_Send_Array+0xe>
+	{
+		LCD_Send_Data(*ptr);
+		ptr++;
+	}
+}
+ 14c:	df 91       	pop	r29
+ 14e:	cf 91       	pop	r28
+ 150:	08 95       	ret
+
+00000152 <TurnTable_init>:
+
+void TurnTable_init()
+{
+	if ((PIND&(1<<0))==0)			//Clockwise rotation
+ 152:	80 99       	sbic	0x10, 0	; 16
+ 154:	03 c0       	rjmp	.+6      	; 0x15c <TurnTable_init+0xa>
+	{
+	PORTD &= ~(1<<Turn_Table_AntiClockwise);//PORTD |= (1<<Turn_Table_Clockwise)|(1<<LED)|(1<<Emitter);
+ 156:	97 98       	cbi	0x12, 7	; 18
+	PORTD |= 1<<Turn_Table_Clockwise;
+ 158:	96 9a       	sbi	0x12, 6	; 18
+ 15a:	08 95       	ret
+	}
+	else							//Anticlockwise Rotation
+	{
+		PORTD &= ~(1<<Turn_Table_Clockwise);//(1<<Turn_Table_AntiClockwise)|(1<<LED)|(1<<Emitter);
+ 15c:	96 98       	cbi	0x12, 6	; 18
+		PORTD|= 1<<Turn_Table_AntiClockwise;
+ 15e:	97 9a       	sbi	0x12, 7	; 18
+ 160:	08 95       	ret
+
+00000162 <Timer1_init>:
+	}
+}
+
+void Timer1_init()
+{
+	OCR1A = 31250;					//Timer Configured for 1sec Delay
+ 162:	82 e1       	ldi	r24, 0x12	; 18
+ 164:	9a e7       	ldi	r25, 0x7A	; 122
+ 166:	9b bd       	out	0x2b, r25	; 43
+ 168:	8a bd       	out	0x2a, r24	; 42
+	TCCR1A = 0;
+ 16a:	1f bc       	out	0x2f, r1	; 47
+	TCCR1B = 0x0C;					//CTC mode, Prescaler 256
+ 16c:	8c e0       	ldi	r24, 0x0C	; 12
+ 16e:	8e bd       	out	0x2e, r24	; 46
+	TIMSK = (1<<OCIE1A);			//Enable Timer 1 output compare interrupt		
+ 170:	80 e1       	ldi	r24, 0x10	; 16
+ 172:	89 bf       	out	0x39, r24	; 57
+ 174:	08 95       	ret
+
+00000176 <Ext_inter_init>:
+	return;
+}
+
+void Ext_inter_init()
+{
+	MCUCR = 0x0F;							//INT0 and INT1 configured for Rising Edge
+ 176:	8f e0       	ldi	r24, 0x0F	; 15
+ 178:	85 bf       	out	0x35, r24	; 53
+	MCUCSR = 0x40;							//INT2 configured for Rising Edge
+ 17a:	80 e4       	ldi	r24, 0x40	; 64
+ 17c:	84 bf       	out	0x34, r24	; 52
+	PORTD = (1<<RESET)|(1<<PAUSE);			//pull up activated PD2 PD3
+ 17e:	8c e0       	ldi	r24, 0x0C	; 12
+ 180:	82 bb       	out	0x12, r24	; 18
+	PORTB |= (1<<START);					//pull up activated PB2
+ 182:	c2 9a       	sbi	0x18, 2	; 24
+	GICR = (1<<INT0)|(1<<INT1)|(1<<INT2);	//Enable external Interrupts
+ 184:	80 ee       	ldi	r24, 0xE0	; 224
+ 186:	8b bf       	out	0x3b, r24	; 59
+ 188:	08 95       	ret
+
+0000018a <read_keypad>:
+	return;
+}	
+
+unsigned char read_keypad()
+{
+ 18a:	bf 92       	push	r11
+ 18c:	cf 92       	push	r12
+ 18e:	df 92       	push	r13
+ 190:	ef 92       	push	r14
+ 192:	ff 92       	push	r15
+ 194:	0f 93       	push	r16
+ 196:	1f 93       	push	r17
+ 198:	cf 93       	push	r28
+ 19a:	df 93       	push	r29
+	counter = 0;
+ 19c:	10 92 a3 00 	sts	0x00A3, r1	; 0x8000a3 <counter>
+	DDRC = 0xf0;						//Rows output columns input
+ 1a0:	80 ef       	ldi	r24, 0xF0	; 240
+ 1a2:	84 bb       	out	0x14, r24	; 20
+	PORTC = 0x0f;						// columns are pulled up //0 grounds the rows //f provides vcc to columns
+ 1a4:	8f e0       	ldi	r24, 0x0F	; 15
+ 1a6:	85 bb       	out	0x15, r24	; 21
+	for (i=3 ; i>0 ; i--)
+ 1a8:	83 e0       	ldi	r24, 0x03	; 3
+ 1aa:	80 93 8d 00 	sts	0x008D, r24	; 0x80008d <i>
+	{
+		PORTC = 0x0f;
+ 1ae:	0f 2e       	mov	r0, r31
+ 1b0:	ff e0       	ldi	r31, 0x0F	; 15
+ 1b2:	ef 2e       	mov	r14, r31
+ 1b4:	f0 2d       	mov	r31, r0
+			if(colloc!=0x0F)
+			{
+				rowloc=0;
+				break;
+			}
+			PORTC = 0xDF;				//ground row 1
+ 1b6:	df ed       	ldi	r29, 0xDF	; 223
+			if(colloc!=0x0F)
+			{
+				rowloc = 1;
+				break;
+			}
+			PORTC = 0xBF;				//ground row 2
+ 1b8:	1f eb       	ldi	r17, 0xBF	; 191
+			if(colloc!=0x0F)
+			{
+				rowloc = 2;
+				break;
+			}
+			PORTC = 0x7F;				//ground row 3
+ 1ba:	0f e7       	ldi	r16, 0x7F	; 127
+			colloc = (PINC & 0x0F);
+		}while(colloc == 0x0F);			//Control breaks from the loop when a key is pressed
+
+		while(1)						//This loop checks row for key pressed
+		{
+			PORTC = 0xEF;				//ground row 0
+ 1bc:	cf ee       	ldi	r28, 0xEF	; 239
+			}
+			PORTC = 0x7F;				//ground row 3
+			colloc = PINC & 0x0F;
+			if(colloc!=0x0F)
+			{
+				rowloc = 3;
+ 1be:	0f 2e       	mov	r0, r31
+ 1c0:	f3 e0       	ldi	r31, 0x03	; 3
+ 1c2:	cf 2e       	mov	r12, r31
+ 1c4:	f0 2d       	mov	r31, r0
+			}
+			PORTC = 0xBF;				//ground row 2
+			colloc = PINC & 0x0F;
+			if(colloc!=0x0F)
+			{
+				rowloc = 2;
+ 1c6:	68 94       	set
+ 1c8:	dd 24       	eor	r13, r13
+ 1ca:	d1 f8       	bld	r13, 1
+			}
+			PORTC = 0xDF;				//ground row 1
+			colloc = PINC & 0x0F;
+			if(colloc!=0x0F)
+			{
+				rowloc = 1;
+ 1cc:	ff 24       	eor	r15, r15
+ 1ce:	f3 94       	inc	r15
+		if (i==3 && (colloc != 0x0E) )						//For single input
+		counter =  a;
+		else if(i==2 && (colloc != 0x0E ) )
+		counter = a*10 + b;				//For two inputs
+		else if (i==1 && (colloc != 0x0E) )
+		counter = a*100 + b*10 + c;		//For three inputs
+ 1d0:	0f 2e       	mov	r0, r31
+ 1d2:	f4 e6       	ldi	r31, 0x64	; 100
+ 1d4:	bf 2e       	mov	r11, r31
+ 1d6:	f0 2d       	mov	r31, r0
+	counter = 0;
+	DDRC = 0xf0;						//Rows output columns input
+	PORTC = 0x0f;						// columns are pulled up //0 grounds the rows //f provides vcc to columns
+	for (i=3 ; i>0 ; i--)
+	{
+		PORTC = 0x0f;
+ 1d8:	e5 ba       	out	0x15, r14	; 21
+		do
+		{
+			colloc = PINC & 0x0F;
+ 1da:	83 b3       	in	r24, 0x13	; 19
+ 1dc:	8f 70       	andi	r24, 0x0F	; 15
+ 1de:	80 93 8b 00 	sts	0x008B, r24	; 0x80008b <colloc>
+		} while (colloc!=0x0F);			//Control breaks from the loop when key debounces
+ 1e2:	8f 30       	cpi	r24, 0x0F	; 15
+ 1e4:	d1 f7       	brne	.-12     	; 0x1da <read_keypad+0x50>
+ 1e6:	2f ef       	ldi	r18, 0xFF	; 255
+ 1e8:	89 ef       	ldi	r24, 0xF9	; 249
+ 1ea:	90 e0       	ldi	r25, 0x00	; 0
+ 1ec:	21 50       	subi	r18, 0x01	; 1
+ 1ee:	80 40       	sbci	r24, 0x00	; 0
+ 1f0:	90 40       	sbci	r25, 0x00	; 0
+ 1f2:	e1 f7       	brne	.-8      	; 0x1ec <read_keypad+0x62>
+ 1f4:	00 c0       	rjmp	.+0      	; 0x1f6 <read_keypad+0x6c>
+ 1f6:	00 00       	nop
+		do
+		{
+			_delay_ms(20);
+			colloc = (PINC & 0x0F);
+ 1f8:	83 b3       	in	r24, 0x13	; 19
+ 1fa:	8f 70       	andi	r24, 0x0F	; 15
+ 1fc:	80 93 8b 00 	sts	0x008B, r24	; 0x80008b <colloc>
+		}while(colloc == 0x0F);			//Control breaks from the loop when a key is pressed
+ 200:	8f 30       	cpi	r24, 0x0F	; 15
+ 202:	89 f3       	breq	.-30     	; 0x1e6 <read_keypad+0x5c>
+
+		while(1)						//This loop checks row for key pressed
+		{
+			PORTC = 0xEF;				//ground row 0
+ 204:	c5 bb       	out	0x15, r28	; 21
+			colloc = PINC & 0x0F;
+ 206:	83 b3       	in	r24, 0x13	; 19
+ 208:	8f 70       	andi	r24, 0x0F	; 15
+ 20a:	80 93 8b 00 	sts	0x008B, r24	; 0x80008b <colloc>
+			if(colloc!=0x0F)
+ 20e:	8f 30       	cpi	r24, 0x0F	; 15
+ 210:	19 f0       	breq	.+6      	; 0x218 <read_keypad+0x8e>
+			{
+				rowloc=0;
+ 212:	10 92 8c 00 	sts	0x008C, r1	; 0x80008c <rowloc>
+				break;
+ 216:	1d c0       	rjmp	.+58     	; 0x252 <read_keypad+0xc8>
+			}
+			PORTC = 0xDF;				//ground row 1
+ 218:	d5 bb       	out	0x15, r29	; 21
+			colloc = PINC & 0x0F;
+ 21a:	83 b3       	in	r24, 0x13	; 19
+ 21c:	8f 70       	andi	r24, 0x0F	; 15
+ 21e:	80 93 8b 00 	sts	0x008B, r24	; 0x80008b <colloc>
+			if(colloc!=0x0F)
+ 222:	8f 30       	cpi	r24, 0x0F	; 15
+ 224:	19 f0       	breq	.+6      	; 0x22c <read_keypad+0xa2>
+			{
+				rowloc = 1;
+ 226:	f0 92 8c 00 	sts	0x008C, r15	; 0x80008c <rowloc>
+				break;
+ 22a:	13 c0       	rjmp	.+38     	; 0x252 <read_keypad+0xc8>
+			}
+			PORTC = 0xBF;				//ground row 2
+ 22c:	15 bb       	out	0x15, r17	; 21
+			colloc = PINC & 0x0F;
+ 22e:	83 b3       	in	r24, 0x13	; 19
+ 230:	8f 70       	andi	r24, 0x0F	; 15
+ 232:	80 93 8b 00 	sts	0x008B, r24	; 0x80008b <colloc>
+			if(colloc!=0x0F)
+ 236:	8f 30       	cpi	r24, 0x0F	; 15
+ 238:	19 f0       	breq	.+6      	; 0x240 <read_keypad+0xb6>
+			{
+				rowloc = 2;
+ 23a:	d0 92 8c 00 	sts	0x008C, r13	; 0x80008c <rowloc>
+				break;
+ 23e:	09 c0       	rjmp	.+18     	; 0x252 <read_keypad+0xc8>
+			}
+			PORTC = 0x7F;				//ground row 3
+ 240:	05 bb       	out	0x15, r16	; 21
+			colloc = PINC & 0x0F;
+ 242:	83 b3       	in	r24, 0x13	; 19
+ 244:	8f 70       	andi	r24, 0x0F	; 15
+ 246:	80 93 8b 00 	sts	0x008B, r24	; 0x80008b <colloc>
+			if(colloc!=0x0F)
+ 24a:	8f 30       	cpi	r24, 0x0F	; 15
+ 24c:	d9 f2       	breq	.-74     	; 0x204 <read_keypad+0x7a>
+			{
+				rowloc = 3;
+ 24e:	c0 92 8c 00 	sts	0x008C, r12	; 0x80008c <rowloc>
+				break;
+			}
+		}
+		if(i==3)
+ 252:	80 91 8d 00 	lds	r24, 0x008D	; 0x80008d <i>
+ 256:	83 30       	cpi	r24, 0x03	; 3
+ 258:	09 f0       	breq	.+2      	; 0x25c <read_keypad+0xd2>
+ 25a:	4a c0       	rjmp	.+148    	; 0x2f0 <read_keypad+0x166>
+		{
+			//check column for key pressed
+			if (colloc == 0x0E && rowloc==3)
+ 25c:	80 91 8b 00 	lds	r24, 0x008B	; 0x80008b <colloc>
+ 260:	8e 30       	cpi	r24, 0x0E	; 14
+ 262:	c1 f4       	brne	.+48     	; 0x294 <read_keypad+0x10a>
+ 264:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 268:	e3 30       	cpi	r30, 0x03	; 3
+ 26a:	49 f4       	brne	.+18     	; 0x27e <read_keypad+0xf4>
+			{
+				counter = counter + 30;
+ 26c:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 270:	82 5e       	subi	r24, 0xE2	; 226
+ 272:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <counter>
+				i=4;
+ 276:	84 e0       	ldi	r24, 0x04	; 4
+ 278:	80 93 8d 00 	sts	0x008D, r24	; 0x80008d <i>
+ 27c:	d2 c0       	rjmp	.+420    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+			}
+			else if(colloc == 0x0E && rowloc!=3)		
+			a = (keypad[rowloc][0]);
+ 27e:	f0 e0       	ldi	r31, 0x00	; 0
+ 280:	ee 0f       	add	r30, r30
+ 282:	ff 1f       	adc	r31, r31
+ 284:	ee 0f       	add	r30, r30
+ 286:	ff 1f       	adc	r31, r31
+ 288:	e0 5a       	subi	r30, 0xA0	; 160
+ 28a:	ff 4f       	sbci	r31, 0xFF	; 255
+ 28c:	80 81       	ld	r24, Z
+ 28e:	80 93 a4 00 	sts	0x00A4, r24	; 0x8000a4 <a>
+ 292:	c7 c0       	rjmp	.+398    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+			else if (colloc==0x0D )
+ 294:	8d 30       	cpi	r24, 0x0D	; 13
+ 296:	69 f4       	brne	.+26     	; 0x2b2 <read_keypad+0x128>
+			a = (keypad[rowloc][1]);
+ 298:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 29c:	f0 e0       	ldi	r31, 0x00	; 0
+ 29e:	ee 0f       	add	r30, r30
+ 2a0:	ff 1f       	adc	r31, r31
+ 2a2:	ee 0f       	add	r30, r30
+ 2a4:	ff 1f       	adc	r31, r31
+ 2a6:	e0 5a       	subi	r30, 0xA0	; 160
+ 2a8:	ff 4f       	sbci	r31, 0xFF	; 255
+ 2aa:	81 81       	ldd	r24, Z+1	; 0x01
+ 2ac:	80 93 a4 00 	sts	0x00A4, r24	; 0x8000a4 <a>
+ 2b0:	f9 c0       	rjmp	.+498    	; 0x4a4 <__stack+0x45>
+			else if (colloc==0x0B)
+ 2b2:	8b 30       	cpi	r24, 0x0B	; 11
+ 2b4:	69 f4       	brne	.+26     	; 0x2d0 <read_keypad+0x146>
+			a = (keypad[rowloc][2]);
+ 2b6:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 2ba:	f0 e0       	ldi	r31, 0x00	; 0
+ 2bc:	ee 0f       	add	r30, r30
+ 2be:	ff 1f       	adc	r31, r31
+ 2c0:	ee 0f       	add	r30, r30
+ 2c2:	ff 1f       	adc	r31, r31
+ 2c4:	e0 5a       	subi	r30, 0xA0	; 160
+ 2c6:	ff 4f       	sbci	r31, 0xFF	; 255
+ 2c8:	82 81       	ldd	r24, Z+2	; 0x02
+ 2ca:	80 93 a4 00 	sts	0x00A4, r24	; 0x8000a4 <a>
+ 2ce:	ea c0       	rjmp	.+468    	; 0x4a4 <__stack+0x45>
+			else if (colloc==0x07)
+ 2d0:	87 30       	cpi	r24, 0x07	; 7
+ 2d2:	09 f0       	breq	.+2      	; 0x2d6 <read_keypad+0x14c>
+ 2d4:	e7 c0       	rjmp	.+462    	; 0x4a4 <__stack+0x45>
+			a = (keypad[rowloc][3]);
+ 2d6:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 2da:	f0 e0       	ldi	r31, 0x00	; 0
+ 2dc:	ee 0f       	add	r30, r30
+ 2de:	ff 1f       	adc	r31, r31
+ 2e0:	ee 0f       	add	r30, r30
+ 2e2:	ff 1f       	adc	r31, r31
+ 2e4:	e0 5a       	subi	r30, 0xA0	; 160
+ 2e6:	ff 4f       	sbci	r31, 0xFF	; 255
+ 2e8:	83 81       	ldd	r24, Z+3	; 0x03
+ 2ea:	80 93 a4 00 	sts	0x00A4, r24	; 0x8000a4 <a>
+ 2ee:	da c0       	rjmp	.+436    	; 0x4a4 <__stack+0x45>
+		}
+		else if(i==2)
+ 2f0:	82 30       	cpi	r24, 0x02	; 2
+ 2f2:	09 f0       	breq	.+2      	; 0x2f6 <read_keypad+0x16c>
+ 2f4:	4a c0       	rjmp	.+148    	; 0x38a <read_keypad+0x200>
+		{
+			//check column for key pressed
+			if (colloc == 0x0E && rowloc==3)
+ 2f6:	80 91 8b 00 	lds	r24, 0x008B	; 0x80008b <colloc>
+ 2fa:	8e 30       	cpi	r24, 0x0E	; 14
+ 2fc:	c1 f4       	brne	.+48     	; 0x32e <read_keypad+0x1a4>
+ 2fe:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 302:	e3 30       	cpi	r30, 0x03	; 3
+ 304:	49 f4       	brne	.+18     	; 0x318 <read_keypad+0x18e>
+			{
+				counter = counter + 30;
+ 306:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 30a:	82 5e       	subi	r24, 0xE2	; 226
+ 30c:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <counter>
+				i=4;
+ 310:	84 e0       	ldi	r24, 0x04	; 4
+ 312:	80 93 8d 00 	sts	0x008D, r24	; 0x80008d <i>
+ 316:	85 c0       	rjmp	.+266    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+			}
+			else if(colloc == 0x0E)		
+			b = (keypad[rowloc][0]);
+ 318:	f0 e0       	ldi	r31, 0x00	; 0
+ 31a:	ee 0f       	add	r30, r30
+ 31c:	ff 1f       	adc	r31, r31
+ 31e:	ee 0f       	add	r30, r30
+ 320:	ff 1f       	adc	r31, r31
+ 322:	e0 5a       	subi	r30, 0xA0	; 160
+ 324:	ff 4f       	sbci	r31, 0xFF	; 255
+ 326:	80 81       	ld	r24, Z
+ 328:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <__data_end>
+ 32c:	7a c0       	rjmp	.+244    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+			else if (colloc==0x0D)
+ 32e:	8d 30       	cpi	r24, 0x0D	; 13
+ 330:	69 f4       	brne	.+26     	; 0x34c <read_keypad+0x1c2>
+			b = (keypad[rowloc][1]);
+ 332:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 336:	f0 e0       	ldi	r31, 0x00	; 0
+ 338:	ee 0f       	add	r30, r30
+ 33a:	ff 1f       	adc	r31, r31
+ 33c:	ee 0f       	add	r30, r30
+ 33e:	ff 1f       	adc	r31, r31
+ 340:	e0 5a       	subi	r30, 0xA0	; 160
+ 342:	ff 4f       	sbci	r31, 0xFF	; 255
+ 344:	81 81       	ldd	r24, Z+1	; 0x01
+ 346:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <__data_end>
+ 34a:	8d c0       	rjmp	.+282    	; 0x466 <__stack+0x7>
+			else if (colloc==0x0B)
+ 34c:	8b 30       	cpi	r24, 0x0B	; 11
+ 34e:	69 f4       	brne	.+26     	; 0x36a <read_keypad+0x1e0>
+			b = (keypad[rowloc][2]);
+ 350:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 354:	f0 e0       	ldi	r31, 0x00	; 0
+ 356:	ee 0f       	add	r30, r30
+ 358:	ff 1f       	adc	r31, r31
+ 35a:	ee 0f       	add	r30, r30
+ 35c:	ff 1f       	adc	r31, r31
+ 35e:	e0 5a       	subi	r30, 0xA0	; 160
+ 360:	ff 4f       	sbci	r31, 0xFF	; 255
+ 362:	82 81       	ldd	r24, Z+2	; 0x02
+ 364:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <__data_end>
+ 368:	7e c0       	rjmp	.+252    	; 0x466 <__stack+0x7>
+			else if (colloc==0x07)
+ 36a:	87 30       	cpi	r24, 0x07	; 7
+ 36c:	09 f0       	breq	.+2      	; 0x370 <read_keypad+0x1e6>
+ 36e:	7b c0       	rjmp	.+246    	; 0x466 <__stack+0x7>
+			b = (keypad[rowloc][3]);
+ 370:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 374:	f0 e0       	ldi	r31, 0x00	; 0
+ 376:	ee 0f       	add	r30, r30
+ 378:	ff 1f       	adc	r31, r31
+ 37a:	ee 0f       	add	r30, r30
+ 37c:	ff 1f       	adc	r31, r31
+ 37e:	e0 5a       	subi	r30, 0xA0	; 160
+ 380:	ff 4f       	sbci	r31, 0xFF	; 255
+ 382:	83 81       	ldd	r24, Z+3	; 0x03
+ 384:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <__data_end>
+ 388:	6e c0       	rjmp	.+220    	; 0x466 <__stack+0x7>
+		}
+		else if (i==1)
+ 38a:	81 30       	cpi	r24, 0x01	; 1
+ 38c:	09 f0       	breq	.+2      	; 0x390 <read_keypad+0x206>
+ 38e:	49 c0       	rjmp	.+146    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+		{
+			//check column for key pressed
+			if (colloc == 0x0E && rowloc==3)
+ 390:	80 91 8b 00 	lds	r24, 0x008B	; 0x80008b <colloc>
+ 394:	8e 30       	cpi	r24, 0x0E	; 14
+ 396:	c1 f4       	brne	.+48     	; 0x3c8 <read_keypad+0x23e>
+ 398:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 39c:	e3 30       	cpi	r30, 0x03	; 3
+ 39e:	49 f4       	brne	.+18     	; 0x3b2 <read_keypad+0x228>
+			{
+				counter = counter + 30;
+ 3a0:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 3a4:	82 5e       	subi	r24, 0xE2	; 226
+ 3a6:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <counter>
+				i=4;
+ 3aa:	84 e0       	ldi	r24, 0x04	; 4
+ 3ac:	80 93 8d 00 	sts	0x008D, r24	; 0x80008d <i>
+ 3b0:	38 c0       	rjmp	.+112    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+			}
+			else if(colloc == 0x0E)		
+			c = (keypad[rowloc][0]);
+ 3b2:	f0 e0       	ldi	r31, 0x00	; 0
+ 3b4:	ee 0f       	add	r30, r30
+ 3b6:	ff 1f       	adc	r31, r31
+ 3b8:	ee 0f       	add	r30, r30
+ 3ba:	ff 1f       	adc	r31, r31
+ 3bc:	e0 5a       	subi	r30, 0xA0	; 160
+ 3be:	ff 4f       	sbci	r31, 0xFF	; 255
+ 3c0:	80 81       	ld	r24, Z
+ 3c2:	80 93 a2 00 	sts	0x00A2, r24	; 0x8000a2 <c>
+ 3c6:	2d c0       	rjmp	.+90     	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+			else if (colloc==0x0D)
+ 3c8:	8d 30       	cpi	r24, 0x0D	; 13
+ 3ca:	69 f4       	brne	.+26     	; 0x3e6 <read_keypad+0x25c>
+			c = (keypad[rowloc][1]);
+ 3cc:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 3d0:	f0 e0       	ldi	r31, 0x00	; 0
+ 3d2:	ee 0f       	add	r30, r30
+ 3d4:	ff 1f       	adc	r31, r31
+ 3d6:	ee 0f       	add	r30, r30
+ 3d8:	ff 1f       	adc	r31, r31
+ 3da:	e0 5a       	subi	r30, 0xA0	; 160
+ 3dc:	ff 4f       	sbci	r31, 0xFF	; 255
+ 3de:	81 81       	ldd	r24, Z+1	; 0x01
+ 3e0:	80 93 a2 00 	sts	0x00A2, r24	; 0x8000a2 <c>
+ 3e4:	4d c0       	rjmp	.+154    	; 0x480 <__stack+0x21>
+			else if (colloc==0x0B)
+ 3e6:	8b 30       	cpi	r24, 0x0B	; 11
+ 3e8:	69 f4       	brne	.+26     	; 0x404 <__LOCK_REGION_LENGTH__+0x4>
+			c = (keypad[rowloc][2]);
+ 3ea:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 3ee:	f0 e0       	ldi	r31, 0x00	; 0
+ 3f0:	ee 0f       	add	r30, r30
+ 3f2:	ff 1f       	adc	r31, r31
+ 3f4:	ee 0f       	add	r30, r30
+ 3f6:	ff 1f       	adc	r31, r31
+ 3f8:	e0 5a       	subi	r30, 0xA0	; 160
+ 3fa:	ff 4f       	sbci	r31, 0xFF	; 255
+ 3fc:	82 81       	ldd	r24, Z+2	; 0x02
+ 3fe:	80 93 a2 00 	sts	0x00A2, r24	; 0x8000a2 <c>
+ 402:	3e c0       	rjmp	.+124    	; 0x480 <__stack+0x21>
+			else if (colloc==0x07)
+ 404:	87 30       	cpi	r24, 0x07	; 7
+ 406:	e1 f5       	brne	.+120    	; 0x480 <__stack+0x21>
+			c = (keypad[rowloc][3]);
+ 408:	e0 91 8c 00 	lds	r30, 0x008C	; 0x80008c <rowloc>
+ 40c:	f0 e0       	ldi	r31, 0x00	; 0
+ 40e:	ee 0f       	add	r30, r30
+ 410:	ff 1f       	adc	r31, r31
+ 412:	ee 0f       	add	r30, r30
+ 414:	ff 1f       	adc	r31, r31
+ 416:	e0 5a       	subi	r30, 0xA0	; 160
+ 418:	ff 4f       	sbci	r31, 0xFF	; 255
+ 41a:	83 81       	ldd	r24, Z+3	; 0x03
+ 41c:	80 93 a2 00 	sts	0x00A2, r24	; 0x8000a2 <c>
+ 420:	2f c0       	rjmp	.+94     	; 0x480 <__stack+0x21>
+		else if(i==2 && (colloc != 0x0E ) )
+		counter = a*10 + b;				//For two inputs
+		else if (i==1 && (colloc != 0x0E) )
+		counter = a*100 + b*10 + c;		//For three inputs
+		// Generate sound when key is pressed
+		PORTD |= 1<<Buzzer;
+ 422:	91 9a       	sbi	0x12, 1	; 18
+ 424:	2f ef       	ldi	r18, 0xFF	; 255
+ 426:	89 ef       	ldi	r24, 0xF9	; 249
+ 428:	90 e0       	ldi	r25, 0x00	; 0
+ 42a:	21 50       	subi	r18, 0x01	; 1
+ 42c:	80 40       	sbci	r24, 0x00	; 0
+ 42e:	90 40       	sbci	r25, 0x00	; 0
+ 430:	e1 f7       	brne	.-8      	; 0x42a <__LOCK_REGION_LENGTH__+0x2a>
+ 432:	00 c0       	rjmp	.+0      	; 0x434 <__LOCK_REGION_LENGTH__+0x34>
+ 434:	00 00       	nop
+		_delay_ms(20);
+		PORTD &= ~(1<<Buzzer);
+ 436:	91 98       	cbi	0x12, 1	; 18
+		//To Display Value entered by user
+		LCD_Send_Command(0x01);					//Clear LCD Display
+ 438:	8f 2d       	mov	r24, r15
+ 43a:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+    } else if (__radix < 2 || __radix > 36) {
+	*__s = 0;
+	return __s;
+    } else {
+	extern char *__itoa_ncheck (int, char *, unsigned char);
+	return __itoa_ncheck (__val, __s, __radix);
+ 43e:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 442:	4a e0       	ldi	r20, 0x0A	; 10
+ 444:	6e e8       	ldi	r22, 0x8E	; 142
+ 446:	70 e0       	ldi	r23, 0x00	; 0
+ 448:	90 e0       	ldi	r25, 0x00	; 0
+ 44a:	0e 94 b2 03 	call	0x764	; 0x764 <__itoa_ncheck>
+		itoa(counter,buffer,10);
+		LCD_Send_Array(buffer);
+ 44e:	8e e8       	ldi	r24, 0x8E	; 142
+ 450:	90 e0       	ldi	r25, 0x00	; 0
+ 452:	0e 94 9a 00 	call	0x134	; 0x134 <LCD_Send_Array>
+unsigned char read_keypad()
+{
+	counter = 0;
+	DDRC = 0xf0;						//Rows output columns input
+	PORTC = 0x0f;						// columns are pulled up //0 grounds the rows //f provides vcc to columns
+	for (i=3 ; i>0 ; i--)
+ 456:	80 91 8d 00 	lds	r24, 0x008D	; 0x80008d <i>
+ 45a:	81 50       	subi	r24, 0x01	; 1
+ 45c:	80 93 8d 00 	sts	0x008D, r24	; 0x80008d <i>
+ 460:	81 11       	cpse	r24, r1
+ 462:	ba ce       	rjmp	.-652    	; 0x1d8 <read_keypad+0x4e>
+ 464:	24 c0       	rjmp	.+72     	; 0x4ae <__stack+0x4f>
+			c = (keypad[rowloc][3]);
+		}
+		if (i==3 && (colloc != 0x0E) )						//For single input
+		counter =  a;
+		else if(i==2 && (colloc != 0x0E ) )
+		counter = a*10 + b;				//For two inputs
+ 466:	80 91 a4 00 	lds	r24, 0x00A4	; 0x8000a4 <a>
+ 46a:	88 0f       	add	r24, r24
+ 46c:	98 2f       	mov	r25, r24
+ 46e:	99 0f       	add	r25, r25
+ 470:	99 0f       	add	r25, r25
+ 472:	89 0f       	add	r24, r25
+ 474:	90 91 8a 00 	lds	r25, 0x008A	; 0x80008a <__data_end>
+ 478:	89 0f       	add	r24, r25
+ 47a:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <counter>
+ 47e:	d1 cf       	rjmp	.-94     	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+		else if (i==1 && (colloc != 0x0E) )
+		counter = a*100 + b*10 + c;		//For three inputs
+ 480:	20 91 a4 00 	lds	r18, 0x00A4	; 0x8000a4 <a>
+ 484:	80 91 8a 00 	lds	r24, 0x008A	; 0x80008a <__data_end>
+ 488:	88 0f       	add	r24, r24
+ 48a:	98 2f       	mov	r25, r24
+ 48c:	99 0f       	add	r25, r25
+ 48e:	99 0f       	add	r25, r25
+ 490:	89 0f       	add	r24, r25
+ 492:	2b 9d       	mul	r18, r11
+ 494:	80 0d       	add	r24, r0
+ 496:	11 24       	eor	r1, r1
+ 498:	90 91 a2 00 	lds	r25, 0x00A2	; 0x8000a2 <c>
+ 49c:	89 0f       	add	r24, r25
+ 49e:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <counter>
+ 4a2:	bf cf       	rjmp	.-130    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+			c = (keypad[rowloc][2]);
+			else if (colloc==0x07)
+			c = (keypad[rowloc][3]);
+		}
+		if (i==3 && (colloc != 0x0E) )						//For single input
+		counter =  a;
+ 4a4:	80 91 a4 00 	lds	r24, 0x00A4	; 0x8000a4 <a>
+ 4a8:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <counter>
+ 4ac:	ba cf       	rjmp	.-140    	; 0x422 <__LOCK_REGION_LENGTH__+0x22>
+		LCD_Send_Command(0x01);					//Clear LCD Display
+		itoa(counter,buffer,10);
+		LCD_Send_Array(buffer);
+	}
+	return 0;
+}
+ 4ae:	80 e0       	ldi	r24, 0x00	; 0
+ 4b0:	df 91       	pop	r29
+ 4b2:	cf 91       	pop	r28
+ 4b4:	1f 91       	pop	r17
+ 4b6:	0f 91       	pop	r16
+ 4b8:	ff 90       	pop	r15
+ 4ba:	ef 90       	pop	r14
+ 4bc:	df 90       	pop	r13
+ 4be:	cf 90       	pop	r12
+ 4c0:	bf 90       	pop	r11
+ 4c2:	08 95       	ret
+
+000004c4 <main>:
+
+//////*********************Program Starts Here**************************///////
+
+int main(void)
+{
+	DDRD = (1<<Turn_Table_Clockwise)|(1<<Turn_Table_AntiClockwise)|(1<<LED)|(1<<Emitter)|(1<<Buzzer);
+ 4c4:	82 ef       	ldi	r24, 0xF2	; 242
+ 4c6:	81 bb       	out	0x11, r24	; 17
+	Ext_inter_init();
+ 4c8:	0e 94 bb 00 	call	0x176	; 0x176 <Ext_inter_init>
+	sei();
+ 4cc:	78 94       	sei
+	LCD_init();
+ 4ce:	0e 94 55 00 	call	0xaa	; 0xaa <LCD_init>
+	LCD_Send_Array("Enter Time");
+ 4d2:	80 e7       	ldi	r24, 0x70	; 112
+ 4d4:	90 e0       	ldi	r25, 0x00	; 0
+ 4d6:	0e 94 9a 00 	call	0x134	; 0x134 <LCD_Send_Array>
+	read_keypad();
+ 4da:	0e 94 c5 00 	call	0x18a	; 0x18a <read_keypad>
+	flag_Pause = 0;
+ 4de:	10 92 a5 00 	sts	0x00A5, r1	; 0x8000a5 <flag_Pause>
+ 4e2:	ff cf       	rjmp	.-2      	; 0x4e2 <main+0x1e>
+
+000004e4 <__vector_6>:
+
+///////*************************Interrupt Service Routines*************************///////
+
+//This Routine is serviced after 1 sec	
+ISR (TIMER1_COMPA_vect)						
+{
+ 4e4:	1f 92       	push	r1
+ 4e6:	0f 92       	push	r0
+ 4e8:	0f b6       	in	r0, 0x3f	; 63
+ 4ea:	0f 92       	push	r0
+ 4ec:	11 24       	eor	r1, r1
+ 4ee:	2f 93       	push	r18
+ 4f0:	3f 93       	push	r19
+ 4f2:	4f 93       	push	r20
+ 4f4:	5f 93       	push	r21
+ 4f6:	6f 93       	push	r22
+ 4f8:	7f 93       	push	r23
+ 4fa:	8f 93       	push	r24
+ 4fc:	9f 93       	push	r25
+ 4fe:	af 93       	push	r26
+ 500:	bf 93       	push	r27
+ 502:	ef 93       	push	r30
+ 504:	ff 93       	push	r31
+	TurnTable_init();
+ 506:	0e 94 a9 00 	call	0x152	; 0x152 <TurnTable_init>
+	LCD_Send_Command(0x01);					//Clear LCD Display
+ 50a:	81 e0       	ldi	r24, 0x01	; 1
+ 50c:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+ 510:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 514:	4a e0       	ldi	r20, 0x0A	; 10
+ 516:	6e e8       	ldi	r22, 0x8E	; 142
+ 518:	70 e0       	ldi	r23, 0x00	; 0
+ 51a:	90 e0       	ldi	r25, 0x00	; 0
+ 51c:	0e 94 b2 03 	call	0x764	; 0x764 <__itoa_ncheck>
+	itoa(counter,buffer,10);
+	LCD_Send_Array(buffer);
+ 520:	8e e8       	ldi	r24, 0x8E	; 142
+ 522:	90 e0       	ldi	r25, 0x00	; 0
+ 524:	0e 94 9a 00 	call	0x134	; 0x134 <LCD_Send_Array>
+	counter--;
+ 528:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 52c:	81 50       	subi	r24, 0x01	; 1
+ 52e:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <counter>
+	if (counter==255)
+ 532:	8f 3f       	cpi	r24, 0xFF	; 255
+ 534:	e1 f5       	brne	.+120    	; 0x5ae <__vector_6+0xca>
+	{
+		TCCR1B = 0;
+ 536:	1e bc       	out	0x2e, r1	; 46
+		LCD_Send_Command(0x01);
+ 538:	81 e0       	ldi	r24, 0x01	; 1
+ 53a:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+		LCD_Send_Array("DINNER's READY");
+ 53e:	8b e7       	ldi	r24, 0x7B	; 123
+ 540:	90 e0       	ldi	r25, 0x00	; 0
+ 542:	0e 94 9a 00 	call	0x134	; 0x134 <LCD_Send_Array>
+		PORTD = (1<<Buzzer);
+ 546:	82 e0       	ldi	r24, 0x02	; 2
+ 548:	82 bb       	out	0x12, r24	; 18
+ 54a:	2f ef       	ldi	r18, 0xFF	; 255
+ 54c:	35 ea       	ldi	r19, 0xA5	; 165
+ 54e:	9e e0       	ldi	r25, 0x0E	; 14
+ 550:	21 50       	subi	r18, 0x01	; 1
+ 552:	30 40       	sbci	r19, 0x00	; 0
+ 554:	90 40       	sbci	r25, 0x00	; 0
+ 556:	e1 f7       	brne	.-8      	; 0x550 <__vector_6+0x6c>
+ 558:	00 c0       	rjmp	.+0      	; 0x55a <__vector_6+0x76>
+ 55a:	00 00       	nop
+		_delay_ms(300);
+		PORTD = 0;
+ 55c:	12 ba       	out	0x12, r1	; 18
+ 55e:	2f ef       	ldi	r18, 0xFF	; 255
+ 560:	34 e3       	ldi	r19, 0x34	; 52
+ 562:	9c e0       	ldi	r25, 0x0C	; 12
+ 564:	21 50       	subi	r18, 0x01	; 1
+ 566:	30 40       	sbci	r19, 0x00	; 0
+ 568:	90 40       	sbci	r25, 0x00	; 0
+ 56a:	e1 f7       	brne	.-8      	; 0x564 <__vector_6+0x80>
+ 56c:	00 c0       	rjmp	.+0      	; 0x56e <__vector_6+0x8a>
+ 56e:	00 00       	nop
+		_delay_ms(250);
+		PORTD = (1<<Buzzer);
+ 570:	82 bb       	out	0x12, r24	; 18
+ 572:	2f ef       	ldi	r18, 0xFF	; 255
+ 574:	35 ea       	ldi	r19, 0xA5	; 165
+ 576:	9e e0       	ldi	r25, 0x0E	; 14
+ 578:	21 50       	subi	r18, 0x01	; 1
+ 57a:	30 40       	sbci	r19, 0x00	; 0
+ 57c:	90 40       	sbci	r25, 0x00	; 0
+ 57e:	e1 f7       	brne	.-8      	; 0x578 <__vector_6+0x94>
+ 580:	00 c0       	rjmp	.+0      	; 0x582 <__vector_6+0x9e>
+ 582:	00 00       	nop
+		_delay_ms(300);
+		PORTD = 0;
+ 584:	12 ba       	out	0x12, r1	; 18
+ 586:	2f ef       	ldi	r18, 0xFF	; 255
+ 588:	34 e3       	ldi	r19, 0x34	; 52
+ 58a:	9c e0       	ldi	r25, 0x0C	; 12
+ 58c:	21 50       	subi	r18, 0x01	; 1
+ 58e:	30 40       	sbci	r19, 0x00	; 0
+ 590:	90 40       	sbci	r25, 0x00	; 0
+ 592:	e1 f7       	brne	.-8      	; 0x58c <__vector_6+0xa8>
+ 594:	00 c0       	rjmp	.+0      	; 0x596 <__vector_6+0xb2>
+ 596:	00 00       	nop
+		_delay_ms(250);
+		PORTD = (1<<Buzzer);
+ 598:	82 bb       	out	0x12, r24	; 18
+ 59a:	2f ef       	ldi	r18, 0xFF	; 255
+ 59c:	35 ea       	ldi	r19, 0xA5	; 165
+ 59e:	8e e0       	ldi	r24, 0x0E	; 14
+ 5a0:	21 50       	subi	r18, 0x01	; 1
+ 5a2:	30 40       	sbci	r19, 0x00	; 0
+ 5a4:	80 40       	sbci	r24, 0x00	; 0
+ 5a6:	e1 f7       	brne	.-8      	; 0x5a0 <__vector_6+0xbc>
+ 5a8:	00 c0       	rjmp	.+0      	; 0x5aa <__vector_6+0xc6>
+ 5aa:	00 00       	nop
+		_delay_ms(300);
+		PORTD = 0;
+ 5ac:	12 ba       	out	0x12, r1	; 18
+				
+	}
+}
+ 5ae:	ff 91       	pop	r31
+ 5b0:	ef 91       	pop	r30
+ 5b2:	bf 91       	pop	r27
+ 5b4:	af 91       	pop	r26
+ 5b6:	9f 91       	pop	r25
+ 5b8:	8f 91       	pop	r24
+ 5ba:	7f 91       	pop	r23
+ 5bc:	6f 91       	pop	r22
+ 5be:	5f 91       	pop	r21
+ 5c0:	4f 91       	pop	r20
+ 5c2:	3f 91       	pop	r19
+ 5c4:	2f 91       	pop	r18
+ 5c6:	0f 90       	pop	r0
+ 5c8:	0f be       	out	0x3f, r0	; 63
+ 5ca:	0f 90       	pop	r0
+ 5cc:	1f 90       	pop	r1
+ 5ce:	18 95       	reti
+
+000005d0 <__vector_1>:
+
+//This Routine is serviced when RESET button is pressed
+ISR (INT0_vect)									
+{
+ 5d0:	1f 92       	push	r1
+ 5d2:	0f 92       	push	r0
+ 5d4:	0f b6       	in	r0, 0x3f	; 63
+ 5d6:	0f 92       	push	r0
+ 5d8:	11 24       	eor	r1, r1
+ 5da:	2f 93       	push	r18
+ 5dc:	3f 93       	push	r19
+ 5de:	4f 93       	push	r20
+ 5e0:	5f 93       	push	r21
+ 5e2:	6f 93       	push	r22
+ 5e4:	7f 93       	push	r23
+ 5e6:	8f 93       	push	r24
+ 5e8:	9f 93       	push	r25
+ 5ea:	af 93       	push	r26
+ 5ec:	bf 93       	push	r27
+ 5ee:	ef 93       	push	r30
+ 5f0:	ff 93       	push	r31
+	if (counter!=0)
+ 5f2:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 5f6:	88 23       	and	r24, r24
+ 5f8:	f1 f1       	breq	.+124    	; 0x676 <__vector_1+0xa6>
+	{
+		TCCR1B = 0;
+ 5fa:	1e bc       	out	0x2e, r1	; 46
+	counter=0;
+ 5fc:	10 92 a3 00 	sts	0x00A3, r1	; 0x8000a3 <counter>
+	LCD_Send_Command(0x01);
+ 600:	81 e0       	ldi	r24, 0x01	; 1
+ 602:	0e 94 49 00 	call	0x92	; 0x92 <LCD_Send_Command>
+	LCD_Send_Array("DINNER's READY");
+ 606:	8b e7       	ldi	r24, 0x7B	; 123
+ 608:	90 e0       	ldi	r25, 0x00	; 0
+ 60a:	0e 94 9a 00 	call	0x134	; 0x134 <LCD_Send_Array>
+	PORTD = (1<<Buzzer);
+ 60e:	82 e0       	ldi	r24, 0x02	; 2
+ 610:	82 bb       	out	0x12, r24	; 18
+ 612:	2f ef       	ldi	r18, 0xFF	; 255
+ 614:	35 ea       	ldi	r19, 0xA5	; 165
+ 616:	9e e0       	ldi	r25, 0x0E	; 14
+ 618:	21 50       	subi	r18, 0x01	; 1
+ 61a:	30 40       	sbci	r19, 0x00	; 0
+ 61c:	90 40       	sbci	r25, 0x00	; 0
+ 61e:	e1 f7       	brne	.-8      	; 0x618 <__vector_1+0x48>
+ 620:	00 c0       	rjmp	.+0      	; 0x622 <__vector_1+0x52>
+ 622:	00 00       	nop
+	_delay_ms(300);
+	PORTD = 0;
+ 624:	12 ba       	out	0x12, r1	; 18
+ 626:	2f ef       	ldi	r18, 0xFF	; 255
+ 628:	34 e3       	ldi	r19, 0x34	; 52
+ 62a:	9c e0       	ldi	r25, 0x0C	; 12
+ 62c:	21 50       	subi	r18, 0x01	; 1
+ 62e:	30 40       	sbci	r19, 0x00	; 0
+ 630:	90 40       	sbci	r25, 0x00	; 0
+ 632:	e1 f7       	brne	.-8      	; 0x62c <__vector_1+0x5c>
+ 634:	00 c0       	rjmp	.+0      	; 0x636 <__vector_1+0x66>
+ 636:	00 00       	nop
+	_delay_ms(250);
+	PORTD = (1<<Buzzer);
+ 638:	82 bb       	out	0x12, r24	; 18
+ 63a:	2f ef       	ldi	r18, 0xFF	; 255
+ 63c:	35 ea       	ldi	r19, 0xA5	; 165
+ 63e:	9e e0       	ldi	r25, 0x0E	; 14
+ 640:	21 50       	subi	r18, 0x01	; 1
+ 642:	30 40       	sbci	r19, 0x00	; 0
+ 644:	90 40       	sbci	r25, 0x00	; 0
+ 646:	e1 f7       	brne	.-8      	; 0x640 <__vector_1+0x70>
+ 648:	00 c0       	rjmp	.+0      	; 0x64a <__vector_1+0x7a>
+ 64a:	00 00       	nop
+	_delay_ms(300);
+	PORTD = 0;
+ 64c:	12 ba       	out	0x12, r1	; 18
+ 64e:	2f ef       	ldi	r18, 0xFF	; 255
+ 650:	34 e3       	ldi	r19, 0x34	; 52
+ 652:	9c e0       	ldi	r25, 0x0C	; 12
+ 654:	21 50       	subi	r18, 0x01	; 1
+ 656:	30 40       	sbci	r19, 0x00	; 0
+ 658:	90 40       	sbci	r25, 0x00	; 0
+ 65a:	e1 f7       	brne	.-8      	; 0x654 <__vector_1+0x84>
+ 65c:	00 c0       	rjmp	.+0      	; 0x65e <__vector_1+0x8e>
+ 65e:	00 00       	nop
+	_delay_ms(250);
+	PORTD = (1<<Buzzer);
+ 660:	82 bb       	out	0x12, r24	; 18
+ 662:	2f ef       	ldi	r18, 0xFF	; 255
+ 664:	35 ea       	ldi	r19, 0xA5	; 165
+ 666:	8e e0       	ldi	r24, 0x0E	; 14
+ 668:	21 50       	subi	r18, 0x01	; 1
+ 66a:	30 40       	sbci	r19, 0x00	; 0
+ 66c:	80 40       	sbci	r24, 0x00	; 0
+ 66e:	e1 f7       	brne	.-8      	; 0x668 <__vector_1+0x98>
+ 670:	00 c0       	rjmp	.+0      	; 0x672 <__vector_1+0xa2>
+ 672:	00 00       	nop
+	_delay_ms(300);
+	PORTD = 0;
+ 674:	12 ba       	out	0x12, r1	; 18
+	}
+	
+}
+ 676:	ff 91       	pop	r31
+ 678:	ef 91       	pop	r30
+ 67a:	bf 91       	pop	r27
+ 67c:	af 91       	pop	r26
+ 67e:	9f 91       	pop	r25
+ 680:	8f 91       	pop	r24
+ 682:	7f 91       	pop	r23
+ 684:	6f 91       	pop	r22
+ 686:	5f 91       	pop	r21
+ 688:	4f 91       	pop	r20
+ 68a:	3f 91       	pop	r19
+ 68c:	2f 91       	pop	r18
+ 68e:	0f 90       	pop	r0
+ 690:	0f be       	out	0x3f, r0	; 63
+ 692:	0f 90       	pop	r0
+ 694:	1f 90       	pop	r1
+ 696:	18 95       	reti
+
+00000698 <__vector_2>:
+
+//This Routine is serviced when PAUSE button is pressed
+ISR (INT1_vect)								
+{
+ 698:	1f 92       	push	r1
+ 69a:	0f 92       	push	r0
+ 69c:	0f b6       	in	r0, 0x3f	; 63
+ 69e:	0f 92       	push	r0
+ 6a0:	11 24       	eor	r1, r1
+ 6a2:	2f 93       	push	r18
+ 6a4:	8f 93       	push	r24
+ 6a6:	9f 93       	push	r25
+	// Generate sound when key is pressed
+	PORTD |= 1<<Buzzer;
+ 6a8:	91 9a       	sbi	0x12, 1	; 18
+ 6aa:	2f ef       	ldi	r18, 0xFF	; 255
+ 6ac:	89 ef       	ldi	r24, 0xF9	; 249
+ 6ae:	90 e0       	ldi	r25, 0x00	; 0
+ 6b0:	21 50       	subi	r18, 0x01	; 1
+ 6b2:	80 40       	sbci	r24, 0x00	; 0
+ 6b4:	90 40       	sbci	r25, 0x00	; 0
+ 6b6:	e1 f7       	brne	.-8      	; 0x6b0 <__vector_2+0x18>
+ 6b8:	00 c0       	rjmp	.+0      	; 0x6ba <__vector_2+0x22>
+ 6ba:	00 00       	nop
+	_delay_ms(20);
+	PORTD &= ~(1<<Buzzer);
+ 6bc:	91 98       	cbi	0x12, 1	; 18
+	if (counter!=0)
+ 6be:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 6c2:	88 23       	and	r24, r24
+ 6c4:	79 f0       	breq	.+30     	; 0x6e4 <__vector_2+0x4c>
+	{
+		flag_Pause = flag_Pause^1;				//flag to check pause status
+ 6c6:	90 91 a5 00 	lds	r25, 0x00A5	; 0x8000a5 <flag_Pause>
+ 6ca:	81 e0       	ldi	r24, 0x01	; 1
+ 6cc:	89 27       	eor	r24, r25
+ 6ce:	80 93 a5 00 	sts	0x00A5, r24	; 0x8000a5 <flag_Pause>
+		if (flag_Pause==1)
+ 6d2:	81 30       	cpi	r24, 0x01	; 1
+ 6d4:	21 f4       	brne	.+8      	; 0x6de <__vector_2+0x46>
+		{
+			TCCR1B = 0;
+ 6d6:	1e bc       	out	0x2e, r1	; 46
+			PORTD = (1<<LED);
+ 6d8:	80 e1       	ldi	r24, 0x10	; 16
+ 6da:	82 bb       	out	0x12, r24	; 18
+ 6dc:	03 c0       	rjmp	.+6      	; 0x6e4 <__vector_2+0x4c>
+		}
+		else
+		{
+			TCCR1B = 0x0C;
+ 6de:	8c e0       	ldi	r24, 0x0C	; 12
+ 6e0:	8e bd       	out	0x2e, r24	; 46
+			PORTD |= 1<<Emitter;
+ 6e2:	95 9a       	sbi	0x12, 5	; 18
+		}
+	}
+}
+ 6e4:	9f 91       	pop	r25
+ 6e6:	8f 91       	pop	r24
+ 6e8:	2f 91       	pop	r18
+ 6ea:	0f 90       	pop	r0
+ 6ec:	0f be       	out	0x3f, r0	; 63
+ 6ee:	0f 90       	pop	r0
+ 6f0:	1f 90       	pop	r1
+ 6f2:	18 95       	reti
+
+000006f4 <__vector_18>:
+
+//This Routine is serviced when START button is pressed
+ISR (INT2_vect)							
+{
+ 6f4:	1f 92       	push	r1
+ 6f6:	0f 92       	push	r0
+ 6f8:	0f b6       	in	r0, 0x3f	; 63
+ 6fa:	0f 92       	push	r0
+ 6fc:	11 24       	eor	r1, r1
+ 6fe:	2f 93       	push	r18
+ 700:	3f 93       	push	r19
+ 702:	4f 93       	push	r20
+ 704:	5f 93       	push	r21
+ 706:	6f 93       	push	r22
+ 708:	7f 93       	push	r23
+ 70a:	8f 93       	push	r24
+ 70c:	9f 93       	push	r25
+ 70e:	af 93       	push	r26
+ 710:	bf 93       	push	r27
+ 712:	ef 93       	push	r30
+ 714:	ff 93       	push	r31
+	// Generate sound when key is pressed
+	PORTD |= 1<<Buzzer;
+ 716:	91 9a       	sbi	0x12, 1	; 18
+ 718:	2f ef       	ldi	r18, 0xFF	; 255
+ 71a:	89 ef       	ldi	r24, 0xF9	; 249
+ 71c:	90 e0       	ldi	r25, 0x00	; 0
+ 71e:	21 50       	subi	r18, 0x01	; 1
+ 720:	80 40       	sbci	r24, 0x00	; 0
+ 722:	90 40       	sbci	r25, 0x00	; 0
+ 724:	e1 f7       	brne	.-8      	; 0x71e <__vector_18+0x2a>
+ 726:	00 c0       	rjmp	.+0      	; 0x728 <__vector_18+0x34>
+ 728:	00 00       	nop
+	_delay_ms(20);
+	PORTD &= ~(1<<Buzzer);
+ 72a:	91 98       	cbi	0x12, 1	; 18
+	if (counter!=0)
+ 72c:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <counter>
+ 730:	88 23       	and	r24, r24
+ 732:	39 f0       	breq	.+14     	; 0x742 <__vector_18+0x4e>
+	{	
+		Timer1_init();
+ 734:	0e 94 b1 00 	call	0x162	; 0x162 <Timer1_init>
+		TurnTable_init();
+ 738:	0e 94 a9 00 	call	0x152	; 0x152 <TurnTable_init>
+		PORTD |= (1<<LED)|(1<<Emitter);
+ 73c:	82 b3       	in	r24, 0x12	; 18
+ 73e:	80 63       	ori	r24, 0x30	; 48
+ 740:	82 bb       	out	0x12, r24	; 18
+	}
+}
+ 742:	ff 91       	pop	r31
+ 744:	ef 91       	pop	r30
+ 746:	bf 91       	pop	r27
+ 748:	af 91       	pop	r26
+ 74a:	9f 91       	pop	r25
+ 74c:	8f 91       	pop	r24
+ 74e:	7f 91       	pop	r23
+ 750:	6f 91       	pop	r22
+ 752:	5f 91       	pop	r21
+ 754:	4f 91       	pop	r20
+ 756:	3f 91       	pop	r19
+ 758:	2f 91       	pop	r18
+ 75a:	0f 90       	pop	r0
+ 75c:	0f be       	out	0x3f, r0	; 63
+ 75e:	0f 90       	pop	r0
+ 760:	1f 90       	pop	r1
+ 762:	18 95       	reti
+
+00000764 <__itoa_ncheck>:
+ 764:	bb 27       	eor	r27, r27
+ 766:	4a 30       	cpi	r20, 0x0A	; 10
+ 768:	31 f4       	brne	.+12     	; 0x776 <__itoa_ncheck+0x12>
+ 76a:	99 23       	and	r25, r25
+ 76c:	22 f4       	brpl	.+8      	; 0x776 <__itoa_ncheck+0x12>
+ 76e:	bd e2       	ldi	r27, 0x2D	; 45
+ 770:	90 95       	com	r25
+ 772:	81 95       	neg	r24
+ 774:	9f 4f       	sbci	r25, 0xFF	; 255
+ 776:	0c 94 be 03 	jmp	0x77c	; 0x77c <__utoa_common>
+
+0000077a <__utoa_ncheck>:
+ 77a:	bb 27       	eor	r27, r27
+
+0000077c <__utoa_common>:
+ 77c:	fb 01       	movw	r30, r22
+ 77e:	55 27       	eor	r21, r21
+ 780:	aa 27       	eor	r26, r26
+ 782:	88 0f       	add	r24, r24
+ 784:	99 1f       	adc	r25, r25
+ 786:	aa 1f       	adc	r26, r26
+ 788:	a4 17       	cp	r26, r20
+ 78a:	10 f0       	brcs	.+4      	; 0x790 <__utoa_common+0x14>
+ 78c:	a4 1b       	sub	r26, r20
+ 78e:	83 95       	inc	r24
+ 790:	50 51       	subi	r21, 0x10	; 16
+ 792:	b9 f7       	brne	.-18     	; 0x782 <__utoa_common+0x6>
+ 794:	a0 5d       	subi	r26, 0xD0	; 208
+ 796:	aa 33       	cpi	r26, 0x3A	; 58
+ 798:	08 f0       	brcs	.+2      	; 0x79c <__utoa_common+0x20>
+ 79a:	a9 5d       	subi	r26, 0xD9	; 217
+ 79c:	a1 93       	st	Z+, r26
+ 79e:	00 97       	sbiw	r24, 0x00	; 0
+ 7a0:	79 f7       	brne	.-34     	; 0x780 <__utoa_common+0x4>
+ 7a2:	b1 11       	cpse	r27, r1
+ 7a4:	b1 93       	st	Z+, r27
+ 7a6:	11 92       	st	Z+, r1
+ 7a8:	cb 01       	movw	r24, r22
+ 7aa:	0c 94 d7 03 	jmp	0x7ae	; 0x7ae <strrev>
+
+000007ae <strrev>:
+ 7ae:	dc 01       	movw	r26, r24
+ 7b0:	fc 01       	movw	r30, r24
+ 7b2:	67 2f       	mov	r22, r23
+ 7b4:	71 91       	ld	r23, Z+
+ 7b6:	77 23       	and	r23, r23
+ 7b8:	e1 f7       	brne	.-8      	; 0x7b2 <strrev+0x4>
+ 7ba:	32 97       	sbiw	r30, 0x02	; 2
+ 7bc:	04 c0       	rjmp	.+8      	; 0x7c6 <strrev+0x18>
+ 7be:	7c 91       	ld	r23, X
+ 7c0:	6d 93       	st	X+, r22
+ 7c2:	70 83       	st	Z, r23
+ 7c4:	62 91       	ld	r22, -Z
+ 7c6:	ae 17       	cp	r26, r30
+ 7c8:	bf 07       	cpc	r27, r31
+ 7ca:	c8 f3       	brcs	.-14     	; 0x7be <strrev+0x10>
+ 7cc:	08 95       	ret
+
+000007ce <_exit>:
+ 7ce:	f8 94       	cli
+
+000007d0 <__stop_program>:
+ 7d0:	ff cf       	rjmp	.-2      	; 0x7d0 <__stop_program>

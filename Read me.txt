@@ -1,0 +1,7 @@
+////******** MCU has been programmed for XTAL = 8MHz*********\\\\\\\\\
+
+1-	If the user gives three inputs from the keypad (other than “+”), 
+	he can no longer give any more inputs.
+2-	After giving two inputs (timer value in tens), he can use the 30 sec increment option 
+	as many times as he likes given the total timer value cannot exceed 255.
+3-	After using the 30 sec increment option user can only use the “+” key and no other key
